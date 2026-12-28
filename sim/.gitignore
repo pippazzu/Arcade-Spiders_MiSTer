@@ -1,0 +1,5 @@
+gen/
+obj_*/
+out/
+roms/
+*.log

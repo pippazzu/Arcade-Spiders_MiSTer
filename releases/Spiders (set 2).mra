@@ -1,0 +1,53 @@
+<misterromdescription>
+	<name>Spiders (set 2)</name>
+	<setname>spiders2</setname>
+	<parent>spiders</parent>
+	<rbf>spiders</rbf>
+	<mameversion>0272</mameversion>
+	<year>1981</year>
+	<manufacturer>Sigma Enterprises Inc.</manufacturer>
+	<category>Shooter</category>
+	<rotation>vertical (ccw)</rotation>
+	<flip>yes</flip>
+	<players>2 (alternating)</players>
+	<joystick>2-way horizontal</joystick>
+	<num_buttons>1</num_buttons>
+
+	<buttons default="A,Start,Select,R,L" names="Fire,Start 1P,Start 2P,Coin,Service"></buttons>
+
+	<!-- sw[0] = DSW1 $C060, sw[1] = DSW2 $C080, sw[2] = DSW3 $C0A0 (MAME defaults) -->
+	<!-- Labels follow the manual and the game ROM. MAME has Play Mode, Belt and Bonus Life mixed up. -->
+	<!-- Giant Spiders: this set tests the switch the other way round from set 3 and the manual. -->
+	<switches default="FF,7F,00">
+		<dip bits="0,2"   name="Coinage" ids="Free Play,2C/1C,1C/3C,Invalid,1C/2C,Invalid,4C/5C,1C/1C"/>
+		<dip bits="8,9"   name="Play Mode" ids="A A',B A',A B',B B'"/>
+		<dip bits="10,11" name="Spiders to Complete Belt" ids="14,26,20,16"/>
+		<dip bits="12"    name="Lives" ids="4,3"/>
+		<dip bits="13,14" name="Bonus Life" ids="None,25K,20K,15K"/>
+		<dip bits="15"    name="Giant Spiders" ids="Never,First Screen"/>
+		<dip bits="16"    name="Flip Screen" ids="Off,On"/>
+		<dip bits="17"    name="Cabinet" ids="Upright,Cocktail"/>
+		<dip bits="18,20" name="Vertical Adjust" ids="0,1,2,3,4,5,6,7"/>
+		<dip bits="21,23" name="Horizontal Adjust" ids="0,1,2,3,4,5,6,7"/>
+	</switches>
+
+	<!-- One stream, see Arcade-Spiders.sv: main 16K, sound 2K, gfx 28K.
+	     Parts carry CRCs so a merged spiders.zip (clone files in subfolders) also works. -->
+	<rom index="0" zip="spiders2.zip|spiders.zip" md5="none">
+		<!-- main CPU $C000-$FFFF -->
+		<part crc="6a2578f6" name="sp-ic74"/>
+		<part crc="cf71d12b" name="sp2.bin"/>
+		<part crc="464125da" name="sp-ic72"/>
+		<part crc="f3d126bb" name="sp4.bin"/>
+		<!-- sound CPU $F800-$FFFF -->
+		<part crc="944d761e" name="sp-ic3"/>
+		<!-- graphics ROMs -->
+		<part crc="b6731baa" name="sp-ic33"/>
+		<part crc="baec64e7" name="sp-ic25"/>
+		<part crc="a40a5517" name="sp-ic24"/>
+		<part crc="3ca08053" name="sp-ic23"/>
+		<part crc="07ea073c" name="sp-ic22"/>
+		<part crc="41b344b4" name="sp-ic21"/>
+		<part crc="4d37da5a" name="sp-ic20"/>
+	</rom>
+</misterromdescription>
