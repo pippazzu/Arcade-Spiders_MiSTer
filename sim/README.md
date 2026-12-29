@@ -1,13 +1,15 @@
 # Simulation
 
-Two Verilator models, both with the real ROMs and without the MiSTer framework:
+Three Verilator models, all with the real ROMs. The first two leave out the MiSTer framework:
 
 - `Vtb_main`: the main board (`rtl/spiders_main.sv`: CPU, PIAs, graphics ROM port, CRTC video).
   Writes the picture as PPM files and the values it sends to the sound board as a script.
 - `Vtb_sound`: the sound board (`rtl/spiders_sound_board.sv`: sound CPU, PIA4, tone counter,
   noise, analog voices). Reads such a script and writes a WAV file.
+- `Vtb_shell`: the core as MiSTer sees it (`Arcade-Spiders.sv` with the real `hps_io` and
+  `arcade_video`, without sound). Checks that MiSTer knows where the picture is.
 
-The two are separate because the sound board only listens: nothing goes back to the main board.
+The first two are separate because the sound board only listens: nothing goes back to the main board.
 
 ## Tools
 
@@ -88,3 +90,17 @@ reference. The default build differs from MAME on purpose: it follows a recordin
 (see the header of `rtl/sound/spiders_sound.v`).
 
 The measurements on the recording are in [docs/HARDWARE.md](../docs/HARDWARE.md).
+
+## Picture position
+
+In Direct Video, MiSTer tells an external scaler where the picture is. It has to read that place
+again whenever a position option or the game's position DIP switches move the picture:
+
+```sh
+sh test_shell.sh          # one to two minutes, prints PASS or FAIL
+```
+
+It changes the options as MiSTer does, reads the position as Main_MiSTer does, and compares it with
+the picture on the VGA pins. `sim_shell.cpp` lists the steps a run can take. The last column is the
+number of rows left by the window that `sys_top.v` puts on Direct Video: it closes three lines before
+the vertical sync, so the last two rows are cut off at V-Pos 0 and all are there from -2 on.

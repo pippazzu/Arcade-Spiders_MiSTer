@@ -8,6 +8,7 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/spiders_clocks.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/spiders_dpram.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/spiders_video.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/spiders_sync_adjust.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/spiders_new_vmode.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/spiders_main.sv
 set_global_assignment -name SEARCH_PATH rtl/sound
 set_global_assignment -name VERILOG_FILE rtl/sound/snd_kmul.v

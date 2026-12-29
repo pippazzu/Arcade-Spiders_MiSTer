@@ -103,6 +103,7 @@ wire   [1:0] buttons;
 wire         forced_scandoubler;
 wire         direct_video;
 wire         video_rotated;
+wire         new_vmode;
 
 wire         ioctl_download;
 wire         ioctl_wr;
@@ -126,6 +127,7 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 	.gamma_bus(gamma_bus),
 	.direct_video(direct_video),
 	.video_rotated(video_rotated),
+	.new_vmode(new_vmode),
 
 	.ioctl_download(ioctl_download),
 	.ioctl_wr(ioctl_wr),
@@ -292,6 +294,17 @@ arcade_video #(256, 9) arcade_video
 	.HSync(hsync_adj),
 	.VSync(vsync_adj),
 	.fx(status[6:4])
+);
+
+// Direct Video: have MiSTer read the picture position again when it changes.
+spiders_new_vmode vmode
+(
+	.clk_vid(CLK_VIDEO),
+	.enable(direct_video),
+	.de(VGA_DE),
+	.hs(VGA_HS),
+	.vs(VGA_VS),
+	.new_vmode(new_vmode)
 );
 
 ///////////////////////   AUDIO   ////////////////////////////////
