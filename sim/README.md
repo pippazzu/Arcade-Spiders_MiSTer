@@ -13,7 +13,7 @@ The first two are separate because the sound board only listens: nothing goes ba
 
 ## Tools
 
-- GHDL (turns the three VHDL cores into Verilog)
+- GHDL (turns the two VHDL cores into Verilog)
 - Verilator, make and g++
 - Python 3 (to unpack the ROMs), with numpy for `compare.py`
 

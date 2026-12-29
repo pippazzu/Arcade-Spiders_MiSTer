@@ -53,26 +53,31 @@ wire [13:0] ma;
 wire  [4:0] ra;
 wire        crtc_hs, crtc_vs;
 
-mc6845 crtc
+// Set as the UM6845 (type 0), which has the MC6845's registers and sync widths.
+// It takes a write on every clock while selected, hence the strobe on ENABLE.
+UM6845R crtc
 (
 	.CLOCK(clk_sys),
 	.CLKEN(ce_char),
-	.CLKEN_CPU(crtc_wr),
+	.nCLKEN(1'b0),        // only for R6 writes in mid-picture on the Amstrad
 	.nRESET(~reset),
-	.ENABLE(crtc_cs),
+	.CRTC_TYPE(1'b0),
+	.ENABLE(crtc_cs & (crtc_rnw | crtc_wr)),
+	.nCS(1'b0),
 	.R_nW(crtc_rnw),
 	.RS(crtc_rs),
 	.DI(crtc_din),
 	.DO(crtc_dout),
+	.SNA_LOAD(1'b0),
+	.SNA_ADDR(5'd0),
+	.SNA_REGS(144'd0),
 	.VSYNC(crtc_vs),
 	.HSYNC(crtc_hs),
 	.DE(crtc_de),
-	.CURSOR(),
-	.LPSTB(1'b0),
 	.FIELD(),
+	.CURSOR(),
 	.MA(ma),
-	.RA(ra),
-	.test()
+	.RA(ra)
 );
 
 wire [13:0] offs = {ma[10:5], ra[2:0], ma[4:0]};

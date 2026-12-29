@@ -3,7 +3,7 @@ set_global_assignment -name VERILOG_FILE rtl/cpu/mc6809i.v
 set_global_assignment -name VERILOG_FILE rtl/cpu/jtframe_hd6309_arith.v
 set_global_assignment -name VHDL_FILE rtl/cpu/cpu68.vhd
 set_global_assignment -name VHDL_FILE rtl/chips/pia6821.vhd
-set_global_assignment -name VHDL_FILE rtl/chips/mc6845.vhd
+set_global_assignment -name VERILOG_FILE rtl/chips/UM6845R.v
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/spiders_clocks.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/spiders_dpram.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/spiders_video.sv

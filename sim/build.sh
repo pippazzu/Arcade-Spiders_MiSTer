@@ -4,7 +4,7 @@
 #
 #   sh build.sh [tmpdir [shell]]
 #
-# GHDL turns the three VHDL cores into Verilog so that Verilator can read them.
+# GHDL turns the two VHDL cores into Verilog so that Verilator can read them.
 # Four programs are built, or with "shell" only the last:
 #   obj_main/Vtb_main    main board (video out)
 #   obj_sound/Vtb_sound  sound board (audio out)
@@ -18,11 +18,10 @@
 set -e
 mkdir -p gen out
 ghdl synth --std=08 -fsynopsys --out=verilog ../rtl/chips/pia6821.vhd -e pia6821 > gen/pia6821.v 2> gen/pia6821.log
-ghdl synth --std=08 --out=verilog ../rtl/chips/mc6845.vhd -e mc6845 > gen/mc6845.v 2> gen/mc6845.log
 ghdl synth --std=08 -fsynopsys --out=verilog ../rtl/cpu/cpu68.vhd -e cpu68 > gen/cpu68.v 2> gen/cpu68.log
 
 VFLAGS="--cc --exe -O3 --x-assign 0 --x-initial 0 -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD -Wno-UNOPTFLAT -Wno-MULTIDRIVEN -I../rtl/sound"
-MAIN="../rtl/spiders_clocks.sv ../rtl/spiders_dpram.sv ../rtl/spiders_video.sv ../rtl/spiders_main.sv ../rtl/cpu/mc6809i.v ../rtl/cpu/jtframe_hd6309_arith.v gen/pia6821.v gen/mc6845.v"
+MAIN="../rtl/spiders_clocks.sv ../rtl/spiders_dpram.sv ../rtl/spiders_video.sv ../rtl/spiders_main.sv ../rtl/cpu/mc6809i.v ../rtl/cpu/jtframe_hd6309_arith.v gen/pia6821.v ../rtl/chips/UM6845R.v"
 SOUND="../rtl/spiders_clocks.sv ../rtl/spiders_dpram.sv ../rtl/spiders_sound_board.sv ../rtl/sound/spiders_sound.v ../rtl/sound/snd_555_astable.v ../rtl/sound/snd_rc.v ../rtl/sound/snd_diode_rc.v ../rtl/sound/snd_kmul.v ../rtl/sound/snd_lfsr_noise.v ../rtl/sound/snd_mfb_bandpass.v gen/pia6821.v gen/cpu68.v"
 
 # The core as MiSTer sees it. sync_fix is cut out of sys_top.v, which needs the whole board.

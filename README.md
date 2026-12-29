@@ -54,8 +54,8 @@ Template_MiSTer, Quartus 17.0: open `Arcade-Spiders.qpf` and compile.
 
 ## Credits
 
-Uses Template_MiSTer by Sorgelig, the 6809 core by Greg Miller and Jose Tejada, the 6802 and 6821 cores by John Kent, and the 6845 core by Mike Stirling and David Banks. Thanks to the MAME team for the Spiders driver.
+Uses Template_MiSTer by Sorgelig, the 6809 core by Greg Miller and Jose Tejada, the 6802 and 6821 cores by John Kent, and the 6845 core by Sorgelig, from the Amstrad CPC core. Thanks to the MAME team for the Spiders driver.
 
-This core is licensed under GPLv3, except the 6845 core, which is for non-commercial use only.
+This core is licensed under GPLv3.
 
 Vibecoded.
