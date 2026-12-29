@@ -44,6 +44,10 @@ The Video menu's position and sync options. The board's battery-backed memory is
 - [docs/CORES.md](docs/CORES.md): third-party code and licences.
 - [sim/README.md](sim/README.md): simulations of the main board and the sound board.
 
+## Files
+
+`releases/` holds the core and the launcher for Spiders. Sets 2 and 3 and the bootleg Spinner are in `releases/_alternatives/_Spiders/`.
+
 ## Building
 
 Template_MiSTer, Quartus 17.0: open `Arcade-Spiders.qpf` and compile.
