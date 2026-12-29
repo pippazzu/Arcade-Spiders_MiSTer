@@ -6,7 +6,7 @@
 | MC6821 PIA | `rtl/chips/pia6821.vhd` | `MiSTer-devel/Arcade-Exidy2_MiSTer`, `modules/pia/` @ `2d79a06`. John Kent's core, revision 0.0.3 by DarFpga | GPL |
 | MC6802 (sound CPU) | `rtl/cpu/cpu68.vhd` | `MiSTer-devel/Arcade-Defender_MiSTer`, `rtl/` @ `be3b779`. John Kent's core | GPL |
 | MC6845 CRTC | `rtl/chips/mc6845.vhd` | `hoglet67/BeebFpga`, `src/common/` @ `7c0ad92`. Mike Stirling and David Banks | BSD-style, **non-commercial use only** (see the file header) |
-| MiSTer framework | `sys/` | `MiSTer-devel/Template_MiSTer` @ `d6324f2` | GPL |
+| MiSTer framework | `sys/` | `MiSTer-devel/Template_MiSTer` @ `811fc6e` | GPL |
 | MAME sound reference | `sim/mame_ref.py` | Port of MAME's `spiders_a.cpp` and discrete sound nodes. Simulation only, not in the FPGA | BSD-3-Clause (below) |
 
 The hardware files are unmodified copies.
